@@ -1,0 +1,110 @@
+.dev-anim {
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.dev-anim__svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dev-anim__pulse {
+  animation: pulse-glow 4s ease-in-out infinite;
+  transform-origin: 200px 170px;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+.dev-anim__torso {
+  animation: sway 3.4s ease-in-out infinite;
+  transform-origin: 200px 240px;
+}
+
+@keyframes sway {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.dev-anim__arm-left {
+  animation: type-left 0.6s ease-in-out infinite;
+  transform-origin: 184px 201px;
+}
+
+.dev-anim__arm-right {
+  animation: type-right 0.6s ease-in-out infinite 0.3s;
+  transform-origin: 216px 201px;
+}
+
+@keyframes type-left {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(2px) rotate(-3deg); }
+}
+
+@keyframes type-right {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(2px) rotate(3deg); }
+}
+
+.dev-anim__screen {
+  animation: screen-flicker 5s ease-in-out infinite;
+  transform-origin: 200px 210px;
+}
+
+@keyframes screen-flicker {
+  0%, 100% { filter: drop-shadow(0 0 0 transparent); }
+  50% { filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.55)); }
+}
+
+.dev-anim__line {
+  transform-origin: left center;
+  animation: type-line 4s ease-in-out infinite;
+}
+
+.dev-anim__line1 { animation-delay: 0s; }
+.dev-anim__line2 { animation-delay: 0.4s; }
+.dev-anim__line3 { animation-delay: 0.8s; }
+.dev-anim__line4 { animation-delay: 1.2s; }
+
+@keyframes type-line {
+  0% { transform: scaleX(0); opacity: 0; }
+  15% { transform: scaleX(1); opacity: 1; }
+  70% { transform: scaleX(1); opacity: 1; }
+  85% { opacity: 0.3; }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+
+.dev-anim__bubble {
+  animation: bubble-pop 3.4s ease-in-out infinite;
+  transform-origin: 268px 118px;
+}
+
+@keyframes bubble-pop {
+  0%, 20% { opacity: 0; transform: scale(0.6) translateY(6px); }
+  35%, 75% { opacity: 1; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.6) translateY(6px); }
+}
+
+.dev-anim__particle {
+  animation: drift 6s ease-in-out infinite;
+}
+
+.p1 { animation-delay: 0s; }
+.p2 { animation-delay: -1.5s; }
+.p3 { animation-delay: -3s; }
+.p4 { animation-delay: -4.5s; }
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0); opacity: 0.5; }
+  50% { transform: translate(6px, -14px); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-anim * {
+    animation: none !important;
+  }
+}
